@@ -20,4 +20,4 @@
 - [x] T016 Inspect `report.json` and `dhaba.log`; confirm `.env` and artifacts untracked
 - [x] T017 Self-review against constitution Quality Gates (security, errors, logging, async)
 - [ ] T018 Commit on branch `007-report-and-app` and open PR to `main` with spec linked (committed & pushed; PR not opened)
-- [ ] T019 Prepare hand-in: README run instructions, screenshots/video, GitHub link
+- [x] T019 Prepare hand-in: README run instructions, screenshots/video, GitHub link

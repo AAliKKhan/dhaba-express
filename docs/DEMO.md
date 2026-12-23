@@ -5,6 +5,7 @@ One full customer → kitchen → owner journey.
 - **journey:** `register sara` → `order karahi` → `order chai 2` → `order pizza` (rejected) → `cook` → `my-orders` → `report`
 - **validated by:** `uv run pytest` → **43 passed** (35 core + 8 bonus)
 - **screenshots:** [`docs/screenshots/demo.png`](screenshots/demo.png) · [`docs/screenshots/tests.png`](screenshots/tests.png)
+- **note:** the images are terminal-style renders of this captured output, not OS window captures.
 
 > Password input was supplied non-interactively for this capture; every command ran through `dhaba.app.handle` on the real SQLite database, Argon2 hashing, payment retry/weather services, and `report.json`.
 
