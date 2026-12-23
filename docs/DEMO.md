@@ -3,7 +3,7 @@
 One full customer → kitchen → owner journey.
 
 - **journey:** `register sara` → `order karahi` → `order chai 2` → `order pizza` (rejected) → `cook` → `my-orders` → `report`
-- **validated by:** `uv run pytest` → **35 passed**
+- **validated by:** `uv run pytest` → **43 passed** (35 core + 8 bonus)
 - **screenshots:** [`docs/screenshots/demo.png`](screenshots/demo.png) · [`docs/screenshots/tests.png`](screenshots/tests.png)
 
 > Password input was supplied non-interactively for this capture; every command ran through `dhaba.app.handle` on the real SQLite database, Argon2 hashing, payment retry/weather services, and `report.json`.
@@ -55,6 +55,8 @@ best_seller: chai
 ## Tests
 
 ```text
-...................................                                      [100%]
-35 passed in 8.20s
+...........................................                              [100%]
+43 passed in 12.34s
 ```
+
+Bonus: `cancel <order_id>` cancels one of your own unpaid orders (`tests/test_8_bonus.py`, 8 tests); cancelled orders are skipped by `cook` and excluded from `report` revenue.

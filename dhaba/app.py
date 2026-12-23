@@ -69,6 +69,15 @@ async def my_orders(session: Session) -> str:
     )
 
 
+@command("cancel")
+async def cancel(session: Session, order_id: str) -> str:
+    user = session.require_user()
+    if not order_id.isdigit():
+        raise BadOrder("Order id must be a number")
+    order = orders.cancel_order(user, int(order_id))
+    return f"Order {order.id} cancelled"
+
+
 @command("cook")
 async def cook(session: Session) -> str:
     session.require_user()
