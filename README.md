@@ -15,6 +15,12 @@ uv run main.py
 
 See what the finished program does: `register → order → my-orders → cook → report → quit`.
 
+## Demo
+
+- Full journey transcript: [`docs/DEMO.md`](docs/DEMO.md)
+- Order journey screenshot: ![demo](docs/screenshots/demo.png)
+- 35 tests passing: ![tests](docs/screenshots/tests.png)
+
 ## Test it
 
 ```bash
