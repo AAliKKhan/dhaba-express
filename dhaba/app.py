@@ -50,28 +50,45 @@ async def menu(session: Session) -> str:
 
 @command("order")
 async def order(session: Session, dish: str, quantity: str = "1") -> str:
-    # TODO: needs a logged-in user: session.require_user()
-    # TODO: quantity arrives as text: check it, then call orders.place_order
-    # TODO: return a short sentence with the id, dish and total
-    raise NotImplementedError
+    user = session.require_user()
+    if not quantity.isdigit():
+        raise BadOrder("Quantity must be a number")
+    new = orders.place_order(user, dish, int(quantity))
+    return f"Order {new.id}: {new.quantity} x {new.dish}, Rs {new.total}"
 
 
 @command("my-orders")
 async def my_orders(session: Session) -> str:
-    # TODO: show this user's orders, one per line
-    raise NotImplementedError
+    user = session.require_user()
+    user_orders = orders.orders_of(user)
+    if not user_orders:
+        return "No orders yet."
+    return "\n".join(
+        f"{o.quantity} x {o.dish} - Rs {o.total} [{o.status}]"
+        for o in user_orders
+    )
 
 
 @command("cook")
 async def cook(session: Session) -> str:
-    # TODO: needs a login. Run process_all and show each result and the delivery time
-    raise NotImplementedError
+    session.require_user()
+    done, minutes = await process_all()
+    lines = [f"Order {o.id} {o.dish}: {o.status}" for o in done]
+    lines.append(f"Delivery time today: {minutes} minutes")
+    return "\n".join(lines)
 
 
 @command("report")
 async def report(session: Session) -> str:
-    # TODO: needs a login. Build, save and show the report
-    raise NotImplementedError
+    session.require_user()
+    data = build_report(orders.all_orders())
+    save_report(data)
+    return (
+        f"orders: {data['orders']}\n"
+        f"by_status: {data['by_status']}\n"
+        f"revenue: {data['revenue']}\n"
+        f"best_seller: {data['best_seller']}"
+    )
 
 
 async def handle(session: Session, line: str) -> str:
