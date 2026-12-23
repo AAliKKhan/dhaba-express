@@ -80,7 +80,7 @@ This constitution defines the non-negotiable rules for every specification, plan
 ### 7. Honest Scope and Traceability
 
 - Every feature maps to a numbered spec under `specs/NNN-<slug>/` (spec → plan → tasks), and every requirement traces to one or more tests or explicit rubric criteria.
-- The bonus ideas (slides 58–59) are **out of scope** for milestones 1–7; they belong to a separate bonus branch/PR with their own tests.
+- The bonus ideas (slides 58–59) are **out of scope** for milestones 1–7; they belong to a separate bonus branch/PR with their own tests. Implemented bonus: cancel an unpaid order (`008-bonus-cancel-order`, `tests/test_8_bonus.py`).
 - The migration path to FastAPI (slide 59) is architectural guidance only; the project stays a CLI app (`main.py` → `dhaba/app.py`).
 
 ---
@@ -90,7 +90,7 @@ This constitution defines the non-negotiable rules for every specification, plan
 A change may merge to `main` only when all applicable gates pass:
 
 1. **Milestone tests:** `uv run pytest tests/test_<N>_<name>.py` → all green.
-2. **Full regression:** `uv run pytest` → 35 passed (from milestone 7 onward).
+2. **Full regression:** `uv run pytest` → 35 passed (from milestone 7 onward; 43 with the bonus tests).
 3. **Manual smoke:** `uv run main.py` runs `register → order → my-orders → cook → report → quit` without a traceback.
 4. **Security checklist:** no secrets in code/logs; `.env` untracked; `?` placeholders everywhere; passwords hashed; `eval`/`pickle` absent.
 5. **Log/output separation:** program output stays on stdout; diagnostics go to `dhaba.log`.
@@ -119,6 +119,8 @@ Branch map:
 | `005-services` | `specs/005-services/` | `tests/test_5_services.py` |
 | `006-kitchen` | `specs/006-kitchen/` | `tests/test_6_kitchen.py` |
 | `007-report-and-app` | `specs/007-report-and-app/` | `tests/test_7_app.py` |
+| `008-bonus-cancel-order` | `specs/008-bonus-cancel-order/` | `tests/test_8_bonus.py` |
+| `008-hand-in-materials` | `docs/DEMO.md`, `docs/screenshots/` | — (docs only) |
 
 ---
 

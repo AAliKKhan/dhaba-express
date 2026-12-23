@@ -19,12 +19,19 @@ See what the finished program does: `register → order → my-orders → cook �
 
 - Full journey transcript: [`docs/DEMO.md`](docs/DEMO.md)
 - Order journey screenshot: ![demo](docs/screenshots/demo.png)
-- 35 tests passing: ![tests](docs/screenshots/tests.png)
+- Full suite passing (35 core + 8 bonus): ![tests](docs/screenshots/tests.png)
+
+## Bonus feature
+
+`cancel <order_id>` lets a logged-in customer cancel one of their own **unpaid** (`placed`) orders. It is refused once payment has started; another user's order id gets the same "does not exist" reply as an unknown id. Cancelled orders are skipped by `cook` and excluded from `report` revenue.
+
+- Spec: [`specs/008-bonus-cancel-order/spec.md`](specs/008-bonus-cancel-order/spec.md)
+- Tests: `tests/test_8_bonus.py` (8 tests)
 
 ## Test it
 
 ```bash
-uv run pytest                              # all 35 tests
+uv run pytest                              # all tests (35 core + 8 bonus = 43)
 uv run pytest tests/test_1_database.py     # one milestone
 ```
 
@@ -36,7 +43,7 @@ The payment company is pretend: no real money moves.
 ```text
 main.py                 entry point
 dhaba/                  application package (8 files to complete via TODO markers)
-tests/                  35 ready tests, one file per milestone
+tests/                  35 ready core tests + tests/test_8_bonus.py (8 bonus tests)
 .specify/
   memory/constitution.md    project constitution (non-negotiable rules)
   templates/                spec / plan / tasks templates
@@ -61,6 +68,8 @@ docs/project_requirement.md extracted requirements from course slides 46–60
 | `005-services` | `specs/005-services/` | `tests/test_5_services.py` |
 | `006-kitchen` | `specs/006-kitchen/` | `tests/test_6_kitchen.py` |
 | `007-report-and-app` | `specs/007-report-and-app/` | `tests/test_7_app.py` + full suite |
+| `008-bonus-cancel-order` | `specs/008-bonus-cancel-order/` | `tests/test_8_bonus.py` |
+| `008-hand-in-materials` | `docs/DEMO.md`, `docs/screenshots/` | — (docs only) |
 
 Each milestone branch adds its `spec.md`, `plan.md`, and `tasks.md` under `specs/NNN-<slug>/`.
 
