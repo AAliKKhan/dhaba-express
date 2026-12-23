@@ -37,11 +37,16 @@ MENU = [
 @contextmanager
 def connect() -> Iterator[sqlite3.Connection]:
     """Save on success, undo on error, and always close."""
-    # TODO: 1. open config.DB_PATH and set db.row_factory = sqlite3.Row
-    # TODO: 2. yield db inside try
-    # TODO: 3. commit on success, rollback on error (then raise again)
-    # TODO: 4. always close
-    raise NotImplementedError
+    db = sqlite3.connect(config.DB_PATH)
+    db.row_factory = sqlite3.Row
+    try:
+        yield db
+        db.commit()        # success: save
+    except Exception:
+        db.rollback()      # error: undo
+        raise              # do not hide the error
+    finally:
+        db.close()         # always
 
 
 def create_tables() -> None:
