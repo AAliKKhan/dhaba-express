@@ -86,7 +86,7 @@ Implement the two external-world functions in `dhaba/services.py`:
 
 ## 8. Definition of Done
 
-- [ ] `uv run pytest tests/test_5_services.py` → 7 passed cases (2 payment + 4? tests: 3 payment-ish tests + 4 weather params = 7).
+- [x] `uv run pytest tests/test_5_services.py` → 6 passed cases (2 payment + 4 weather params).
 - [ ] Weather failure path verified via the 500 and malformed-body cases.
 - [ ] Payment timeout verified with a short monkeypatched timeout.
 - [ ] No new dependency; no real network in tests.

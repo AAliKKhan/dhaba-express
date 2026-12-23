@@ -47,7 +47,7 @@ uv run pytest tests/test_5_services.py -x
 uv run pytest tests/test_5_services.py
 ```
 
-Expected: 7 passed (2 payment + 4 weather params + 1? see spec; run to confirm).
+Expected: 6 passed (2 payment + 4 weather params).
 
 ## 7. Risks & Mitigations
 
