@@ -18,17 +18,34 @@ async def process_order(
     order: Order, dish: Dish, stoves: asyncio.Semaphore
 ) -> None:
     """Take one order from placed to delivered, or to failed."""
-    # TODO: take the payment. If it fails: log, set "failed" and return
-    # TODO: set "paid", wait for a stove, cook, set "cooked"
-    # TODO: wait 0.2 seconds for the rider, set "delivered"
-    raise NotImplementedError
+    try:
+        await take_payment(order)
+    except PaymentFailed:
+        logger.warning("Payment failed for order %s", order.id)
+        set_status(order, "failed")
+        return
+
+    set_status(order, "paid")
+    async with stoves:
+        await asyncio.sleep(dish.cook_seconds)
+    set_status(order, "cooked")
+    await asyncio.sleep(0.2)        # the rider
+    set_status(order, "delivered")
 
 
 @async_timer
 async def process_all() -> tuple[list[Order], int]:
     """Process every waiting order. Return the orders and delivery time."""
-    # TODO: get the "placed" orders and the menu
-    # TODO: make one Semaphore(config.STOVES) and one httpx2 client
-    # TODO: in a TaskGroup: start delivery_minutes and every process_order
-    # TODO: return (orders, minutes)
-    raise NotImplementedError
+    waiting = orders_with_status("placed")
+    menu = get_menu()
+    stoves = asyncio.Semaphore(config.STOVES)
+
+    async with httpx2.AsyncClient(timeout=5) as client:
+        async with asyncio.TaskGroup() as tg:
+            minutes = tg.create_task(delivery_minutes(client))
+            for order in waiting:
+                tg.create_task(
+                    process_order(order, menu[order.dish], stoves)
+                )
+
+    return waiting, minutes.result()
