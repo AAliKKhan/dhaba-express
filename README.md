@@ -44,7 +44,7 @@ The payment company is pretend: no real money moves.
 
 ```text
 main.py                 entry point
-dhaba/                  application package (8 files to complete via TODO markers)
+dhaba/                  application package (8 implemented files)
 tests/                  35 ready core tests + tests/test_8_bonus.py (8 bonus tests)
 .specify/
   memory/constitution.md    project constitution (non-negotiable rules)
@@ -53,6 +53,8 @@ specs/
   000-overview/spec.md      project-wide requirements & architecture
   001..007-*/               per-milestone specs (on their branches / merged as done)
 docs/project_requirement.md extracted requirements from course slides 46–60
+docs/DEMO.md            full order journey transcript; docs/EXPLAIN.md viva study guide
+docs/screenshots/       rendered terminal images for the demo and test run
 ```
 
 ## Spec-Driven workflow & branches
