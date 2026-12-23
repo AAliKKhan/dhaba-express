@@ -28,6 +28,8 @@ See what the finished program does: `register → order → my-orders → cook �
 - Spec: [`specs/008-bonus-cancel-order/spec.md`](specs/008-bonus-cancel-order/spec.md)
 - Tests: `tests/test_8_bonus.py` (8 tests)
 
+Study guide for the viva: [`docs/EXPLAIN.md`](docs/EXPLAIN.md) — function-by-function answers, rubric self-check, and likely questions.
+
 ## Test it
 
 ```bash
