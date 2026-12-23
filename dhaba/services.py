@@ -24,14 +24,20 @@ async def call_payment_company(order: Order) -> None:
 
 @retry(times=3, on=PaymentFailed)
 async def take_payment(order: Order) -> None:
-    # TODO: wait for call_payment_company(order), at most config.PAYMENT_TIMEOUT seconds
-    # TODO: turn TimeoutError and ConnectionError into PaymentFailed
-    raise NotImplementedError
+    try:
+        async with asyncio.timeout(config.PAYMENT_TIMEOUT):
+            await call_payment_company(order)
+    except (TimeoutError, ConnectionError) as error:
+        raise PaymentFailed(order.id) from error
 
 
 async def delivery_minutes(client: httpx2.AsyncClient) -> int:
     """30 minutes, or 50 when it rains. The weather must never stop us."""
-    # TODO: get the weather with the client
-    # TODO: return 50 when it rains, otherwise 30
-    # TODO: if anything goes wrong with the API, log a warning and return 30
-    raise NotImplementedError
+    try:
+        response = await client.get(config.WEATHER_URL, params=KARACHI)
+        response.raise_for_status()
+        precipitation = response.json()["current"]["precipitation"]
+    except Exception as error:
+        logger.warning("Weather unavailable, using 30 minutes: %s", error)
+        return 30
+    return 50 if precipitation > 0 else 30

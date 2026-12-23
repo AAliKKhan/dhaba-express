@@ -14,15 +14,32 @@ hasher = PasswordHasher()
 
 
 def register(username: str, password: str) -> User:
-    # TODO: refuse passwords shorter than 8 characters (DhabaError)
-    # TODO: save the username and the Argon2 hash with ? placeholders
-    # TODO: turn sqlite3.IntegrityError into UsernameTaken
-    # TODO: return a User
-    raise NotImplementedError
+    if len(password) < 8:
+        raise DhabaError("Password must be at least 8 characters")
+    password_hash = hasher.hash(password)
+    try:
+        with connect() as db:
+            cursor = db.execute(
+                "INSERT INTO users (username, password_hash) VALUES (?, ?)",
+                (username, password_hash),
+            )
+            user_id = cursor.lastrowid
+    except sqlite3.IntegrityError as error:
+        raise UsernameTaken(username) from error
+    logger.info("New user registered: %s", username)
+    return User(id=user_id, username=username)
 
 
 def login(username: str, password: str) -> User:
-    # TODO: find the user by name with a ? placeholder
-    # TODO: unknown user or wrong password: raise the same LoginFailed
-    # TODO: return a User
-    raise NotImplementedError
+    with connect() as db:
+        row = db.execute(
+            "SELECT * FROM users WHERE username = ?",
+            (username,),
+        ).fetchone()
+    if row is None:
+        raise LoginFailed()
+    try:
+        hasher.verify(row["password_hash"], password)
+    except VerifyMismatchError as error:
+        raise LoginFailed() from error
+    return User(id=row["id"], username=row["username"])

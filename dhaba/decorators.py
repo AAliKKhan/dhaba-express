@@ -10,20 +10,46 @@ COMMANDS: dict = {}
 
 def command(name: str):
     """Save a function under a command name, like @app.get saves a path."""
-    # TODO: write a decorator that saves func in COMMANDS[name] and returns func
-    raise NotImplementedError
+
+    def decorator(func):
+        COMMANDS[name] = func
+        return func
+
+    return decorator
 
 
 def async_timer(func):
     """Log how long an async function takes."""
-    # TODO: like @timer, but the wrapper is async def and awaits func
-    # TODO: log "<name> took <seconds>s", even when func fails
-    raise NotImplementedError
+
+    @wraps(func)
+    async def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        try:
+            return await func(*args, **kwargs)
+        finally:
+            took = time.perf_counter() - start
+            logger.info("%s took %.3fs", func.__name__, took)
+
+    return wrapper
 
 
 def retry(times: int, on: type[Exception]):
     """Run an async function again if it fails with the given error."""
-    # TODO: try func up to `times` times, but only for the error type `on`
-    # TODO: log a warning for each failure
-    # TODO: after the last try, raise the error again
-    raise NotImplementedError
+
+    def decorator(func):
+        @wraps(func)
+        async def wrapper(*args, **kwargs):
+            for attempt in range(1, times + 1):
+                try:
+                    return await func(*args, **kwargs)
+                except on as error:
+                    logger.warning(
+                        "%s failed (attempt %s/%s): %s",
+                        func.__name__, attempt, times, error,
+                    )
+                    if attempt == times:
+                        raise
+
+        return wrapper
+
+    return decorator
